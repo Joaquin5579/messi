@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lionel Messi — La Pulga Atómica</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #f0d080;
+      --sky: #75aadb;
+      --white: #f5f0e8;
+      --dark: #0a0a0a;
+      --gray: #1a1a1a;
+      --mid: #2a2a2a;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--dark);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 70% 50%, rgba(117,170,219,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,168,76,0.12) 0%, transparent 60%),
+        linear-gradient(160deg, #0d1117 0%, #0a0a0a 50%, #111008 100%);
+    }
+
+    /* Diagonal stripe */
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      top: -10%;
+      right: -5%;
+      width: 55%;
+      height: 120%;
+      background: linear-gradient(135deg, rgba(117,170,219,0.06) 0%, rgba(201,168,76,0.04) 100%);
+      transform: skewX(-8deg);
+      border-left: 1px solid rgba(201,168,76,0.15);
+    }
+
+    /* Number 10 watermark */
+    .hero-bg::after {
+      content: '10';
+      position: absolute;
+      right: -2%;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(300px, 40vw, 600px);
+      color: rgba(255,255,255,0.025);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+      width: 90%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      animation: fadeUp 1s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-text { }
+
+    .eyebrow {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 9vw, 8rem);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+
+    h1 span {
+      display: block;
+      -webkit-text-stroke: 1px var(--gold);
+      color: transparent;
+    }
+
+    .subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      color: rgba(245,240,232,0.55);
+      margin: 1.5rem 0 2rem;
+      line-height: 1.5;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 2rem;
+    }
+
+    .stat {
+      text-align: left;
+      animation: fadeUp 1s ease both;
+    }
+    .stat:nth-child(1) { animation-delay: 0.2s; }
+    .stat:nth-child(2) { animation-delay: 0.35s; }
+    .stat:nth-child(3) { animation-delay: 0.5s; }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.4);
+      margin-top: 0.3rem;
+    }
+
+    /* Visual side */
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      animation: fadeUp 1s ease 0.3s both;
+    }
+
+    .card-big {
+      background: var(--mid);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 2px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-big::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--sky));
+    }
+
+    .card-big blockquote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .card-big cite {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    .trophy-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.8rem;
+    }
+
+    .trophy {
+      background: var(--gray);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 2px;
+      padding: 1rem 0.5rem;
+      text-align: center;
+      transition: border-color 0.3s, transform 0.3s;
+      cursor: default;
+    }
+
+    .trophy:hover {
+      border-color: rgba(201,168,76,0.5);
+      transform: translateY(-3px);
+    }
+
+    .trophy-icon { font-size: 1.5rem; }
+    .trophy-count {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      margin-top: 0.2rem;
+      line-height: 1;
+    }
+    .trophy-name {
+      font-size: 0.58rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.4);
+      margin-top: 0.2rem;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
+    }
+
+    /* ── TIMELINE ── */
+    .section {
+      max-width: 1100px;
+      width: 90%;
+      margin: 0 auto;
+      padding: 6rem 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      letter-spacing: 0.05em;
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.1);
+    }
+
+    .timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 90px;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(180deg, var(--gold), rgba(201,168,76,0.1));
+    }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 0 2.5rem;
+      padding: 2rem 0;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .tl-item.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .tl-year {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      color: var(--gold);
+      padding-right: 2rem;
+      text-align: right;
+      line-height: 1;
+      padding-top: 0.1rem;
+    }
+
+    .tl-body { padding-left: 2rem; position: relative; }
+
+    .tl-body::before {
+      content: '';
+      position: absolute;
+      left: -0.5rem;
+      top: 0.4rem;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px rgba(201,168,76,0.6);
+    }
+
+    .tl-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .tl-body p {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: rgba(245,240,232,0.55);
+      max-width: 560px;
+    }
+
+    /* ── RECORDS ── */
+    .records-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .record-item {
+      background: var(--dark);
+      padding: 2rem 1.5rem;
+      transition: background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .record-item::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--sky));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .record-item:hover { background: var(--gray); }
+    .record-item:hover::after { transform: scaleX(1); }
+
+    .record-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .record-title {
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin: 0.4rem 0 0.3rem;
+    }
+
+    .record-desc {
+      font-size: 0.78rem;
+      color: rgba(245,240,232,0.4);
+      line-height: 1.5;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 2.5rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: rgba(245,240,232,0.25);
+      letter-spacing: 0.1em;
+    }
+
+    footer strong {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+      letter-spacing: 0.15em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      .hero-stats { gap: 1.5rem; }
+      .trophy-row { grid-template-columns: repeat(2, 1fr); }
+      .records-grid { grid-template-columns: 1fr; }
+      .timeline::before { left: 70px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+
+    <div class="hero-text">
+      <p class="eyebrow">Rosario, 1987 — Eternidad</p>
+      <h1>
+        Lionel
+        <span>Messi</span>
+      </h1>
+      <p class="subtitle">
+        Ocho Balones de Oro. Campeón del Mundo.<br>
+        El mejor de todos los tiempos.
+      </p>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">8</div>
+          <div class="stat-label">Balones de Oro</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">800+</div>
+          <div class="stat-label">Goles de carrera</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">45+</div>
+          <div class="stat-label">Títulos</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="card-big">
+        <blockquote>
+          "Hay un jugador mejor que Ronaldo y que todos los demás. Se llama Messi y es de otro planeta."
+        </blockquote>
+        <cite>— Diego Armando Maradona</cite>
+      </div>
+
+      <div class="trophy-row">
+        <div class="trophy">
+          <div class="trophy-icon">🌍</div>
+          <div class="trophy-count">1</div>
+          <div class="trophy-name">Mundial</div>
+        </div>
+        <div class="trophy">
+          <div class="trophy-icon">⭐</div>
+          <div class="trophy-count">8</div>
+          <div class="trophy-name">Balón de Oro</div>
+        </div>
+        <div class="trophy">
+          <div class="trophy-icon">🏆</div>
+          <div class="trophy-count">4</div>
+          <div class="trophy-name">Champions</div>
+        </div>
+        <div class="trophy">
+          <div class="trophy-icon">🥇</div>
+          <div class="trophy-count">1</div>
+          <div class="trophy-name">Copa América</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ TIMELINE ══ -->
+<div class="section">
+  <div class="section-header">
+    <h2 class="section-title">Trayectoria</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-year">1987</div>
+      <div class="tl-body">
+        <h3>Nace en Rosario</h3>
+        <p>El 24 de junio nace Lionel Andrés Messi en Rosario, Santa Fe. Desde pequeño muestra un talento extraordinario con la pelota.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-year">2000</div>
+      <div class="tl-body">
+        <h3>Llega al FC Barcelona</h3>
+        <p>A los 13 años el Barça firma su contrato en una servilleta. La familia Messi se traslada a España para costear su tratamiento de hormona de crecimiento.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-year">2004</div>
+      <div class="tl-body">
+        <h3>Debut en Primera División</h3>
+        <p>Con 17 años hace su debut oficial con el FC Barcelona. Franck Rijkaard lo manda a la cancha y el mundo atisba por primera vez al genio.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-year">2009</div>
+      <div class="tl-body">
+        <h3>Primer Balón de Oro</h3>
+        <p>Gana su primer Balón de Oro tras un temporada histórica en la que el Barça conquista el sextete junto a Pep Guardiola.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-year">2012</div>
+      <div class="tl-body">
+        <h3>Récord de goles en un año</h3>
+        <p>Marca 91 goles en el año 2012, rompiendo el récord de Gerd Müller que llevaba 40 años vigente. Un hito que la historia del fútbol no olvidará.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-year">2021</div>
+      <div class="tl-body">
+        <h3>Campeón de la Copa América</h3>
+        <p>Por fin levanta un título con la Selección Argentina en el Maracaná, venciendo a Brasil en su casa. El sueño empieza a cumplirse.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-year">2022</div>
+      <div class="tl-body">
+        <h3>🏆 Campeón del Mundo — Qatar</h3>
+        <p>La final más emocionante de la historia. Argentina vence a Francia en penales. Messi levanta la Copa del Mundo y cierra el único título que le faltaba. La leyenda es completa.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-year">2023</div>
+      <div class="tl-body">
+        <h3>Llega al Inter Miami</h3>
+        <p>Elige la MLS para continuar su carrera. En su primer partido convierte un gol de tiro libre en el minuto 94 para ganar la Leagues Cup. La magia no tiene límites.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ RECORDS ══ -->
+<div class="section">
+  <div class="section-header">
+    <h2 class="section-title">Récords</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="records-grid">
+    <div class="record-item">
+      <div class="record-num">8</div>
+      <div class="record-title">Balones de Oro</div>
+      <div class="record-desc">El máximo ganador en la historia del premio más prestigioso del fútbol.</div>
+    </div>
+    <div class="record-item">
+      <div class="record-num">91</div>
+      <div class="record-title">Goles en un año calendario</div>
+      <div class="record-desc">En 2012 pulverizó el récord de Gerd Müller, vigente desde 1972.</div>
+    </div>
+    <div class="record-item">
+      <div class="record-num">474</div>
+      <div class="record-title">Goles en el FC Barcelona</div>
+      <div class="record-desc">Máximo goleador histórico del club catalán en todas las competencias.</div>
+    </div>
+    <div class="record-item">
+      <div class="record-num">10</div>
+      <div class="record-title">Temporadas como máximo goleador</div>
+      <div class="record-desc">Diez veces Pichichi de La Liga española, un dominio sin precedentes.</div>
+    </div>
+    <div class="record-item">
+      <div class="record-num">1074</div>
+      <div class="record-title">Partidos como profesional</div>
+      <div class="record-desc">Una carrera interminable marcada por la consistencia y la excelencia.</div>
+    </div>
+    <div class="record-item">
+      <div class="record-num">45+</div>
+      <div class="record-title">Títulos ganados</div>
+      <div class="record-desc">Ligas, Champions, Copas, Mundiales — el palmarés más completo de su generación.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <strong>MESSI ★ 10</strong>
+  <span>El mejor de todos los tiempos — La Pulga Atómica de Rosario</span>
+  <span>Argentina 🇦🇷</span>
+</footer>
+
+<script>
+  // Intersection Observer para el timeline
+  const items = document.querySelectorAll('.tl-item');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  items.forEach(item => observer.observe(item));
+</script>
+
+</body>
+</html>
